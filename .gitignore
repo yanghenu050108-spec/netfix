@@ -1,0 +1,17 @@
+# User config and local data — never commit a machine-specific copy
+config.yaml
+config.yml
+config.json
+settings.json
+logs/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+*~
+*.swp
+.vscode/
+.idea/

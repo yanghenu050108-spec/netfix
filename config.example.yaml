@@ -1,0 +1,64 @@
+# =============================================================================
+# 上网一键修复 (NetFix) 配置示例
+# Example configuration
+# -----------------------------------------------------------------------------
+# 大多数电脑不需要这个文件。把本文件复制为下面任一位置后再改：
+# Most PCs need no config. Copy this file to one of these locations, then edit:
+#
+#   %LOCALAPPDATA%\NetFix\config.yaml     (安装后的推荐位置 / after install)
+#   与 NetFix.ps1 同一目录                 (便携使用 / portable copy)
+#
+# 也可用同名的 .yml 或 .json。环境变量 NETFIX_CONFIG 可指向自定义路径。
+# A .yml or .json file with the same role is also accepted. Set NETFIX_CONFIG
+# to use a custom path.
+#
+# 下面每一项都是可选的，# 开头的是注释。
+# Every key is optional. Lines starting with # are comments.
+# =============================================================================
+
+# 界面语言 / UI language: auto | zh | en
+# auto：跟随 Windows 显示语言（中文系统用中文，其它用英文）
+# auto follows the Windows UI language (Chinese for zh-*, otherwise English).
+language: auto
+
+# 在内置常见端口之外，额外扫描的本地 HTTP 代理端口
+# Extra local HTTP proxy ports to scan, in addition to the built-in list
+# extra_ports:
+#   - 10809
+#   - 20171
+
+# 同时有多个代理在听时，优先使用的端口
+# Preferred port when more than one proxy is listening.
+# 若省略，会优先沿用当前系统代理或用户环境变量里已经指向、且仍在听的端口。
+# If omitted, NetFix reuses the port already set in the system proxy or
+# user environment variables, when that port is still listening.
+# preferred_port: 7890
+
+# 写入用户环境变量 NO_PROXY / no_proxy 的值
+# Value written to the user-level NO_PROXY / no_proxy variables
+# no_proxy: localhost,127.0.0.1,::1
+
+# -----------------------------------------------------------------------------
+# 可选助手：重启那些只在启动时读取代理的应用
+# Optional helpers for apps that only read the proxy when they start
+# -----------------------------------------------------------------------------
+helpers:
+  # OpenAI Codex 桌面版（若已安装）。auto = 检测到才启用；true / false 强制开或关
+  # OpenAI Codex desktop, if installed. auto = enable when detected.
+  # Never deletes CODEX_HOME or login / chat data. A cache reset always backs up first.
+  codex: auto
+
+  # Steam（若已安装或正在运行）。同样是 auto / true / false
+  # Steam, if installed or running. Restarting Steam will also close any game
+  # it launched; NetFix will ask first.
+  steam: auto
+
+  # 其它你希望「一键修复」时可以征求同意后重启的程序
+  # Other apps you may want NetFix to offer to restart
+  # restart_apps:
+  #   - name: My App
+  #     process_names:
+  #       - myapp
+  #     # 可选。省略时会从正在运行的进程或常见安装位置推断
+  #     # Optional. If omitted, NetFix infers it from a running process or common paths.
+  #     exe: C:\Program Files\MyApp\MyApp.exe
